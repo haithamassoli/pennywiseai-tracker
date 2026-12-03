@@ -1,0 +1,143 @@
+[
+  {
+    "label": "Cold start \u2014 initial display",
+    "baseline": 592.4570525,
+    "optimized": 571.17445875,
+    "unit": "ms",
+    "delta": "-3.6%",
+    "runs": [
+      [
+        587.112959,
+        597.801146
+      ],
+      [
+        581.8207505,
+        560.5281669999999
+      ]
+    ]
+  },
+  {
+    "label": "Cold start \u2014 full display",
+    "baseline": 1670.2897927499998,
+    "optimized": 1700.75556375,
+    "unit": "ms",
+    "delta": "+1.8%",
+    "runs": [
+      [
+        1597.123418,
+        1743.4561675
+      ],
+      [
+        1742.127793,
+        1659.3833344999998
+      ]
+    ]
+  },
+  {
+    "label": "Cold start \u2014 Java heap",
+    "baseline": 40.0625,
+    "optimized": 40.176025390625,
+    "unit": "MiB",
+    "delta": "+0.3%",
+    "runs": [
+      [
+        39.90234375,
+        40.22265625
+      ],
+      [
+        40.28564453125,
+        40.06640625
+      ]
+    ]
+  },
+  {
+    "label": "All Time search \u2014 empty result",
+    "baseline": 569.4338545,
+    "optimized": 344.8082505,
+    "unit": "ms",
+    "delta": "-39.4%",
+    "runs": [
+      [
+        569.4338545
+      ],
+      [
+        344.8082505
+      ]
+    ]
+  },
+  {
+    "label": "All Time scroll \u2014 frame CPU P50",
+    "baseline": 72.849917,
+    "optimized": 72.564959,
+    "unit": "ms",
+    "delta": "-0.4%",
+    "runs": [
+      [
+        72.849917
+      ],
+      [
+        72.564959
+      ]
+    ]
+  },
+  {
+    "label": "All Time scroll \u2014 frame CPU P90",
+    "baseline": 82.003634,
+    "optimized": 80.53884220000002,
+    "unit": "ms",
+    "delta": "-1.8%",
+    "runs": [
+      [
+        82.003634
+      ],
+      [
+        80.53884220000002
+      ]
+    ]
+  },
+  {
+    "label": "All Time scroll \u2014 frame CPU P99",
+    "baseline": 135.40897700000016,
+    "optimized": 94.30814768,
+    "unit": "ms",
+    "delta": "-30.4%",
+    "runs": [
+      [
+        135.40897700000016
+      ],
+      [
+        94.30814768
+      ]
+    ]
+  },
+  {
+    "label": "All Time scroll \u2014 frame overrun P90",
+    "baseline": 99.675944,
+    "optimized": 97.2680532,
+    "unit": "ms",
+    "delta": "-2.4%",
+    "runs": [
+      [
+        99.675944
+      ],
+      [
+        97.2680532
+      ]
+    ]
+  },
+  {
+    "label": "All Time scroll \u2014 peak anonymous RSS",
+    "baseline": 121.71875,
+    "optimized": 115.6328125,
+    "unit": "MiB",
+    "delta": "-5.0%",
+    "runs": [
+      [
+        121.71875
+      ],
+      [
+        115.6328125
+      ]
+    ]
+  }
+]
