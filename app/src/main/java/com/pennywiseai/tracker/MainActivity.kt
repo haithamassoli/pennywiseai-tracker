@@ -8,6 +8,7 @@ import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -23,8 +24,10 @@ import com.pennywiseai.tracker.data.repository.AppLockRepository
 import com.pennywiseai.tracker.navigation.PlanSection
 import com.pennywiseai.tracker.presentation.add.AddAutomation
 import com.pennywiseai.tracker.receiver.SmsBroadcastReceiver
+import com.pennywiseai.tracker.spike.di.LocalMetroViewModelFactory
 import com.pennywiseai.tracker.utils.withLatinDigits
 import dagger.hilt.android.AndroidEntryPoint
+import dev.zacsweers.metrox.viewmodel.MetroViewModelFactory
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -116,6 +119,7 @@ class MainActivity : FragmentActivity() {
     @Inject lateinit var appLockRepository: AppLockRepository
     @Inject lateinit var chatDrafts: com.pennywiseai.tracker.data.manager.ChatDraftInbox
     @Inject lateinit var inAppUpdateManager: com.pennywiseai.tracker.data.manager.InAppUpdateManager
+    @Inject lateinit var metroViewModelFactory: MetroViewModelFactory
 
     // Play's update sheet reports "No thanks" here, so only a real decline is remembered.
     private val updateFlow = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
@@ -166,25 +170,27 @@ class MainActivity : FragmentActivity() {
 
         setContent {
             val updateReady by inAppUpdateManager.restartPrompt.collectAsStateWithLifecycle()
-            PennyWiseApp(
-                editTransactionId = editTransactionId,
-                openAddTransaction = openAddTransaction,
-                onEditComplete = editCompleteCallback,
-                onAddTransactionShortcutHandled = addShortcutCallback,
-                sharedText = sharedText,
-                onSharedTextHandled = sharedTextCallback,
-                widgetDestination = widgetDestination,
-                onWidgetDestinationHandled = { widgetDestination = null },
-                openChat = openChat,
-                onOpenChatHandled = {
-                    openChat = null
-                    chatDrafts.requestOpen()
-                },
-                updateReady = updateReady,
-                onUpdateCheck = { stillSafe -> inAppUpdateManager.checkForUpdate(this, updateFlow, stillSafe) },
-                onUpdateRestart = inAppUpdateManager::completeUpdate,
-                onUpdateLater = inAppUpdateManager::dismissRestart
-            )
+            CompositionLocalProvider(LocalMetroViewModelFactory provides metroViewModelFactory) {
+                PennyWiseApp(
+                    editTransactionId = editTransactionId,
+                    openAddTransaction = openAddTransaction,
+                    onEditComplete = editCompleteCallback,
+                    onAddTransactionShortcutHandled = addShortcutCallback,
+                    sharedText = sharedText,
+                    onSharedTextHandled = sharedTextCallback,
+                    widgetDestination = widgetDestination,
+                    onWidgetDestinationHandled = { widgetDestination = null },
+                    openChat = openChat,
+                    onOpenChatHandled = {
+                        openChat = null
+                        chatDrafts.requestOpen()
+                    },
+                    updateReady = updateReady,
+                    onUpdateCheck = { stillSafe -> inAppUpdateManager.checkForUpdate(this, updateFlow, stillSafe) },
+                    onUpdateRestart = inAppUpdateManager::completeUpdate,
+                    onUpdateLater = inAppUpdateManager::dismissRestart
+                )
+            }
         }
     }
 

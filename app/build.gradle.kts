@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt.android)
+    alias(libs.plugins.metro)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.androidx.baselineprofile)
     alias(libs.plugins.dependency.analysis)
@@ -259,6 +260,7 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":feature:exchangerates"))
     implementation(project(":feature:learnedcategories"))
+    implementation(project(":spikes:di-common"))
     baselineProfile(project(":baselineprofile"))
 
     implementation(libs.androidx.profileinstaller)
