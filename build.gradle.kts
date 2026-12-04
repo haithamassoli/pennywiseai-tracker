@@ -13,6 +13,7 @@ plugins {
     alias(libs.plugins.dependency.analysis)
     alias(libs.plugins.detekt)
     alias(libs.plugins.kover) apply false
+    alias(libs.plugins.metro) apply false
 }
 
 // Dependency analysis, reporting only: `./gradlew buildHealth --max-workers=2` writes
@@ -39,11 +40,11 @@ spotless {
     isEnforceCheck = false
 
     kotlin {
-        target("app/src/**/*.kt", "core/*/src/**/*.kt", "feature/*/src/**/*.kt", "parser-core/src/**/*.kt", "shared/src/**/*.kt")
+        target("app/src/**/*.kt", "core/*/src/**/*.kt", "feature/*/src/**/*.kt", "parser-core/src/**/*.kt", "shared/src/**/*.kt", "spikes/*/src/**/*.kt")
         ktlint(libs.versions.ktlint.get())
     }
     kotlinGradle {
-        target("*.gradle.kts", "*/*.gradle.kts", "core/*/*.gradle.kts", "feature/*/*.gradle.kts", "build-logic/src/**/*.gradle.kts")
+        target("*.gradle.kts", "*/*.gradle.kts", "core/*/*.gradle.kts", "feature/*/*.gradle.kts", "spikes/*/*.gradle.kts", "build-logic/src/**/*.gradle.kts")
         // A separate Gradle build with its own conventions.
         targetExclude("pennywise-web/**")
         ktlint(libs.versions.ktlint.get())

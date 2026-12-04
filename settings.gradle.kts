@@ -36,3 +36,5 @@ include(":core:designsystem")
 include(":feature:exchangerates")
 include(":feature:learnedcategories")
 include(":baselineprofile")
+// Spike S3 (DI), not for merge: docs/spikes/s3-di.md.
+include(":spikes:di-common")
